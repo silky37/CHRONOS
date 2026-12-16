@@ -231,7 +231,7 @@ def check_answer(predicted, correct_answer, question_type):
 # ============================================================================
 # ============================================================================
 
-def evaluate(model, tokenizer, data, prompt_type='zero_shot'):
+def evaluate(model, tokenizer, data, prompt_type='zero_shot', max_new_tokens=512):
     """
       
     """
@@ -268,7 +268,7 @@ def evaluate(model, tokenizer, data, prompt_type='zero_shot'):
             prompt = COT_PROMPT.format(question_text=q_text)
         
         try:
-            response = generate_response(model, tokenizer, prompt)
+            response = generate_response(model, tokenizer, prompt, max_new_tokens=max_new_tokens)
         except Exception as e:
             print(f"\n⚠️  Error at {q_id}: {e}")
             response = ""
@@ -464,7 +464,7 @@ def main():
     print(f"\n✓   ")
     print(f"  -  : {len(data['questions'])}")
     
-    results = evaluate(model, tokenizer, data, args.prompt_type)
+    results = evaluate(model, tokenizer, data, args.prompt_type, max_new_tokens=args.max_tokens)
     
     print(f"\n{'='*80}")
     print(" ")
