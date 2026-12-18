@@ -35,7 +35,7 @@ Official implementation of **CHRONOS: Chronology-Grounded Continued Pre-training
 
 ```bash
 # Clone the repository
-git clone [https://github.com/silky37/CHRONOS.git](https://github.com/silky37/CHRONOS.git)
+git clone https://github.com/silky37/CHRONOS.git
 cd CHRONOS
 
 # Install dependencies
